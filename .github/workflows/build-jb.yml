@@ -1,0 +1,17 @@
+name: Build Jailbreak Bundle
+on:
+  workflow_dispatch:
+jobs:
+  build:
+      runs-on: macos-latest
+      steps:
+      - uses: actions/checkout@v4
+      - name: Install ldid
+        run: brew install ldid
+      - name: Build jb.tar.gz
+        run: cargo run --manifest-path tools/oneios-tool/Cargo.toml --bin oneios-tool -- build ikernel jailbreak
+      - name: Upload jb.tar.gz
+        uses: actions/upload-artifact@v4
+        with:
+          name: jb-bundle
+          path: out/ikernel-cache/jailbreak/jb.tar.gz
